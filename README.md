@@ -1,118 +1,120 @@
-Advanced Trading Analysis Dashboard
+# Advanced Trading Analysis & Backtesting Platform
 
-This project is an interactive web application built with Python and Streamlit that serves as a powerful analysis tool for day traders. It combines the Ripster EMA Cloud trend-following strategy with classic Daily Pivot Points to generate actionable trading signals and visualizes them on high-end, interactive charts.
+This project is a complete algorithmic trading platform for U.S. equities and ETFs. It provides an end-to-end workflow for data acquisition, feature engineering, backtesting, and AI-powered prediction. The modular structure allows for easy extension and customization of strategies and models.
 
-The application allows users to analyze stocks from a personal watchlist, either individually or all at once, providing a comprehensive overview of potential trading opportunities.
+## Features
 
-(You can replace this with a screenshot of your own running application)
+- **Modular Architecture**: A clean, production-grade project structure that separates concerns, making the codebase easy to maintain and extend.
+- **Flexible Data Ingestion**: Supports loading data from Yahoo Finance and local CSV files, with a flexible design to add more sources like Alpaca or Finnhub.
+- **Dynamic Date Handling**: Automatically determines the correct end date for data fetching based on the U.S. market calendar (today or the previous trading day).
+- **Comprehensive Feature Engineering**: Generates a wide range of technical indicators (EMAs, SMAs, RSI, MACD, Bollinger Bands, VWAP, ATR) and provides hooks for chart pattern recognition.
+- **Robust Backtesting Engine**: A custom vectorized backtester that supports configurable transaction costs, slippage, and calculates key performance metrics (CAGR, Sharpe Ratio, Max Drawdown, etc.).
+- **Machine Learning Module**: Train and predict with a `RandomForestClassifier`, including time-based data splitting and feature importance visualization.
+- **Command-Line Interface**: An easy-to-use CLI for running different parts of the pipeline (e.g., training, backtesting, predicting).
+- **Configuration Driven**: All major parameters are managed through a `settings.yaml` file, allowing for easy experimentation without code changes.
 
-Features
-
-Interactive Web Interface: A clean, professional dashboard built with Streamlit.
-Flexible Analysis: Choose to analyze a single stock from a dropdown or all stocks from your watchlist with a single click.
-Ripster EMA Cloud Strategy: Automatically calculates and displays the 5/12, 8/9, and 34/50 EMA clouds on a 15-minute chart.
-Daily Pivot Point Analysis: Calculates and overlays key support (S1, S2), resistance (R1, R2), and the main pivot point (PP) based on the previous day's price action.
-Actionable Trading Signals: Generates clear LONG, SHORT, or HOLD/NEUTRAL signals based on a confluence of the Ripster EMA rules.
-High-End Interactive Charting: For each stock, a Plotly chart visualizes:
-Candlestick price data.
-Shaded, color-coded EMA clouds.
-Labeled horizontal lines for all pivot levels.
-An integrated volume subplot.
-Detailed hover-over data points.
-Debug Logging: Integrated Python logging provides detailed output in the terminal for easy troubleshooting.
-Secure & Organized: Uses a .env file to securely manage API keys and a requirements.txt file for easy dependency management.
-
-Technologies Used
-
-Python 3.x
-Streamlit: For building the interactive web application.
-yfinance: To fetch historical stock price and volume data from Yahoo Finance.
-Pandas: For data manipulation and analysis.
-Plotly: For creating advanced, interactive visualizations and charts.
-python-dotenv: For managing environment variables and API keys securely.
-
-Setup and Installation
-
-Follow these steps to set up and run the project on your local machine.
-
-1. Clone the Repository
-
-First, clone this repository to your local machine (or simply create a project folder and add the files).
-
-```bash
-git clone https://github.com/kranthik123/Advanced-Trading-Analysis.git
-cd advanced-trading-dashboard
-```
-
-2. Create a Virtual Environment
-
-It is highly recommended to use a virtual environment to keep project dependencies isolated.
-
-```bash
-# For macOS/Linux
-python3 -m venv venv
-source venv/bin/activate
-
-# For Windows
-python -m venv venv
-.\venv\Scripts\activate
-```
-
-3. Install Dependencies
-
-Install all the required Python packages using the requirements.txt file.
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Create Your Watchlist
-
-Create a file named watchlist.txt in the root directory of the project. Add the stock tickers you want to analyze, one per line.
-
-Example watchlist.txt:
+## Project Structure
 
 ```
-AAPL
-MSFT
-NVDA
-AMD
-TSLA
-SPY
-QQQ
+Advanced-Trading-Analysis/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── src/
+│   ├── data_loader.py
+│   ├── feature_engineering.py
+│   ├── backtest_engine.py
+│   ├── strategy/
+│   │   ├── base_strategy.py
+│   │   ├── ema_crossover.py
+│   │   └── pattern_recog.py
+│   │
+│   ├── ml_model/
+│   │   ├── train_model.py
+│   │   ├── predict.py
+│   │   └── models/
+│   │
+│   └── utils.py
+│
+├── notebooks/
+│   └── exploration.ipynb
+│
+├── configs/
+│   └── settings.yaml
+│
+├── requirements.txt
+├── README.md
+└── main.py
 ```
 
-5. Run the Application
+## Setup and Installation
 
-Once the setup is complete, run the Streamlit application from your terminal.
+1.  **Clone the Repository**
+    ```bash
+    git clone https://github.com/your-username/Advanced-Trading-Analysis.git
+    cd Advanced-Trading-Analysis
+    ```
 
-```bash
-streamlit run app.py
-```
+2.  **Create a Virtual Environment**
+    ```bash
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
 
-Your default web browser will automatically open a new tab with the running dashboard.
+3.  **Install Dependencies**
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-How to Use the Dashboard
+## How to Use
 
-Launch the application using the command above.
-The application will open with a sidebar on the left.
+The platform is controlled via the `main.py` script, which takes a stock symbol and an execution mode as command-line arguments.
 
-To analyze a single stock:
+### Configuration
 
-Select a ticker from the "Analyze a Single Stock" dropdown menu.
-Click the "Analyze Selected Stock" button.
+Before running, you can customize the parameters in `configs/settings.yaml`. This file controls the data source, backtest settings, and machine learning model parameters.
 
-To analyze all stocks:
+### Execution Modes
 
-Click the primary blue button "Analyze All Stocks".
-The analysis will appear in the main window, with a detailed breakdown and an interactive chart for each stock. You can zoom, pan, and hover over the chart to inspect data points.
+There are four execution modes available:
 
-Project Structure
+1.  **Train (`--mode train`)**
+    Trains the machine learning model on the historical data for the given symbol and saves the trained model to the `src/ml_model/models/` directory.
 
-```
-.
-├── .gitignore         # Specifies files for Git to ignore
-├── app.py             # The main Streamlit application script
-├── README.md          # This file
-├── requirements.txt   # List of Python dependencies
-└── watchlist.txt      # Your personal list of stock tickers
+    ```bash
+    python main.py --symbol AAPL --mode train
+    ```
+
+2.  **Backtest (`--mode backtest`)**
+    Runs the `EMACrossover` strategy for the given symbol and outputs the performance metrics. It also saves a plot of the equity curve and a trade log.
+
+    ```bash
+    python main.py --symbol MSFT --mode backtest
+    ```
+
+3.  **Predict (`--mode predict`)**
+    Loads the latest trained model for the given symbol and generates a prediction for the next trading day.
+
+    ```bash
+    python main.py --symbol NVDA --mode predict
+    ```
+
+4.  **Full (`--mode full`)**
+    Runs the full pipeline in sequence: trains the model, runs the backtest, and generates a prediction. This is the default mode if none is specified.
+
+    ```bash
+    python main.py --symbol TQQQ --mode full
+    # Or simply:
+    python main.py --symbol TQQQ
+    ```
+
+### How the End Date Automatically Adjusts
+
+The data loader is designed to be time-aware. When fetching data, if the `end_date` in `settings.yaml` is set to `"auto"`, the system will:
+- Check if the U.S. stock market is currently open.
+- If it is, it will use **today's date** as the end date to get the most up-to-date data.
+- If the market is closed (either after hours or on a weekend/holiday), it will use the **previous trading day's date** as the end date.
+
+This ensures that you are always working with the latest complete dataset, whether you're running analysis during market hours or not.

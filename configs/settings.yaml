@@ -1,0 +1,15 @@
+data:
+  source: "yahoo"
+  interval: "1D"
+  start_date: "2018-01-01"
+  end_date: "auto"  # Automatically resolved (today or previous trading day)
+
+backtest:
+  initial_capital: 100000
+  slippage: 0.001
+  commission: 0.0005
+
+ml:
+  model_type: "random_forest"
+  lookback: 30
+  train_test_split: 0.8
