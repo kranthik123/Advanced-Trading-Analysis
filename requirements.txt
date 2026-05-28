@@ -5,3 +5,11 @@ python-dotenv
 yfinance
 plotly
 watchdog
+pydantic-settings
+sqlalchemy
+asyncpg
+redis
+pyyaml
+aiohttp
+fastapi
+uvicorn

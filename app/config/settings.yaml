@@ -1,0 +1,28 @@
+schwab:
+  api_key: "${SCHWAB_API_KEY}"
+  api_secret: "${SCHWAB_API_SECRET}"
+  redirect_uri: "${SCHWAB_REDIRECT_URI}"
+  timeout: 30
+  retry_attempts: 3
+
+database:
+  host: "${DB_HOST}"
+  port: ${DB_PORT:-5432}
+  user: "${DB_USER}"
+  password: "${DB_PASSWORD}"
+  db_name: "${DB_NAME}"
+
+redis:
+  host: "${REDIS_HOST}"
+  port: ${REDIS_PORT:-6379}
+  db: 0
+
+jwt:
+  secret_key: "${JWT_SECRET}"
+  algorithm: "HS256"
+  access_token_expire_minutes: 30
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
